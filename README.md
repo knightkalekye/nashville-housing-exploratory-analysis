@@ -1,34 +1,44 @@
-Nashville Housing Exploratory Data Analysis
+markdown
+# Nashville Housing Exploratory Data Analysis (EDA)
 
-I analyzed 56,532 cleaned Nashville property sales records by connecting Python directly to my MySQL database (housing_project) to look for pricing trends, seasonal patterns, and weird data anomalies.
+I analyzed 56,532 cleaned Nashville property sales records by connecting Python (pandas, SQLAlchemy, seaborn, matplotlib) directly to my MySQL database (housing_project) to uncover pricing trends, seasonal patterns, and data anomalies.
 
-What I Found in the Data
+# Key Findings & Visualizations
 
-1. Bulk condo deals and $100 transfers skew the average price
+1. Bulk Condo Deals & $100 Transfers Skew the Average Price
 
-When I compared the mean and median sale prices, the average was much higher than what a typical home actually costs. Digging into the outliers showed why:
+When comparing the mean and median sale prices, the average price was significantly higher than what a typical home actually costs. Digging into the outliers revealed why:
 • Multi-million-dollar bulk deals: Several RESIDENTIAL CONDO rows had the exact same $54,278,060 price and missing square footage. Instead of individual condo prices, the county recorded the entire building's bulk purchase price on every single unit.
-• Non-market transfers: 95 properties sold for under $10,000, which usually points to family transfers or quitclaim deeds rather than real market sales.
-Because of these extremes, the median is a much better way to measure typical home prices here than the average.
+• Non-market transfers: 95 properties sold for under $10,000, which typically points to family transfers or quitclaim deeds rather than true market sales.
+Because of these extremes, the median is a much more accurate way to measure typical home prices in this dataset.
 
-2. Prices grew steadily every year, but 2016 drops off mid-year
+2. Yearly Sales Volume vs. Median Price Growth
 
-Median home prices climbed consistently year over year across the dataset. While the total number of sales looks like it crashes in the final year, checking the dates showed that data collection simply stopped mid-year rather than the market slowing down.
+Tracking transactions over time shows how both buyer demand and median property values shifted year over year.
 
-3. Home sales peak in late spring and summer
+3. Strong Spring & Summer Seasonality
 
-The Nashville housing market follows a predictable seasonal cycle. Sales pick up in spring, hit their highest volume in May, June, and July, and slow way down during January and February.
+Property sales follow a clear seasonal cycle, picking up sharply in the spring and peaking during the summer months before slowing down in late autumn and winter.
 
-4. Location creates a massive price gap
+4. Location Drives Major Price Differences
 
-Looking at cities with at least 50 sales, suburbs like Brentwood and central Nashville have much higher median prices than outer areas like Madison, Antioch, and Goodlettsville.
+Comparing cities with at least 50 recorded transactions highlights significant price gaps across the greater Nashville area.
 
-5. Newer builds and historic homes cost more than mid-century houses
+5. Construction Era & Property Value
 
+Grouping homes by the era they were built shows how modern builds and historic properties compare in median sale price.
 
-Grouping homes by when they were built created a U-shaped price pattern: 2000+ modern homes and pre-1950 historic homes both sell for higher median prices than houses built between 1950 and 1999. When I filtered out the bulk commercial outliers (keeping sales under $2M), finished square footage showed a clear, steady link to higher sale prices.
+6. Square Footage vs. Sale Price (Core Market)
 
-Tools I Used
+Filtering out extreme commercial/bulk outliers (focusing on core market sales under $2M and 8,000 sq ft) reveals a clear positive relationship between finished living area and sale price.
 
-• Database: MySQL (nashville_staging table from Task 1)
-• Python: pandas, matplotlib, seaborn, SQLAlchemy, and mysql-connector-python
+# Tools & Technologies Used
+
+• Database: MySQL (nashville_staging cleaned table)
+• Python Libraries: pandas, SQLAlchemy, mysql-connector-python, matplotlib, seaborn
+
+# Repository Structure
+
+• Nashville_analysis.py – Python script for database connection, outlier detection, summary statistics, and chart generation.
+• charts/ – High-resolution .png visualizations exported from the analysis.
+• README.md – Project overview, methodology, and visual findings.
