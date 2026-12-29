@@ -5,7 +5,7 @@ import seaborn as sns
 from sqlalchemy import create_engine
 
 # 1. Connect directly to your cleaned MySQL table
-engine = create_engine('mysql+mysqlconnector://analyst:Nashville123@localhost/housing_project')
+engine = create_engine('mysql+mysqlconnector://analyst:YOUR_PASSWORD@localhost/housing_project
 df = pd.read_sql('SELECT * FROM nashville_staging', engine)
 
 # Ensure proper datetime/numeric handling in pandas
